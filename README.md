@@ -4,6 +4,8 @@ A timeline tool for POs and PMs: see every project on one Gantt chart, manage Us
 
 **Project page:** https://phuong961.github.io/timeline-showcase/
 
+**How I work with AI agents:** https://phuong961.github.io/timeline-showcase/how-i-work.html
+
 ![Opening a project from the Gantt chart, then dragging a User Story to In Progress](assets/demo.gif)
 
 ## How it works
@@ -30,4 +32,4 @@ Sync runs one way, from the tool to Jira.
 
 Python standard library, plain JavaScript, and a single JSON file for storage. No packages to install and no build step.
 
-This repo contains only the project page. The tool's source code is private. Images and videos use sample data; Jira and the AI replies were simulated for recording.
+This repo contains only the project pages. The tool's source code is private. Images and videos use sample data; Jira and the AI replies were simulated for recording.

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I work with AI agents</title>
+<meta name="description" content="How a Product Owner sets up seven AI agents, the documents they read, and the decisions that stay human.">
+<meta property="og:title" content="How I work with AI agents">
+<meta property="og:description" content="How a Product Owner sets up seven AI agents, the documents they read, and the decisions that stay human.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero"><div class="decor" aria-hidden="true"><i class="l" style="--x:40px;--w:210px;--t:9%;--c:#ffffff2e;--d:0ms"></i><i class="l" style="--x:130px;--w:150px;--t:21%;--c:#5eead466;--d:70ms"></i><i class="l" style="--x:28px;--w:120px;--t:33%;--c:#ffffff24;--d:140ms"></i><i class="l" style="--x:90px;--w:260px;--t:46%;--c:#93c5fd66;--d:210ms"></i><i class="l" style="--x:36px;--w:170px;--t:59%;--c:#fbbf2480;--d:280ms"></i><i class="l" style="--x:150px;--w:190px;--t:72%;--c:#ffffff2e;--d:350ms"></i><i class="l" style="--x:50px;--w:130px;--t:85%;--c:#5eead459;--d:420ms"></i><i class="r" style="--x:60px;--w:240px;--t:15%;--c:#93c5fd66;--d:0ms"></i><i class="r" style="--x:30px;--w:110px;--t:28%;--c:#fbbf2480;--d:70ms"></i><i class="r" style="--x:110px;--w:220px;--t:40%;--c:#ffffff2e;--d:140ms"></i><i class="r" style="--x:36px;--w:180px;--t:53%;--c:#5eead466;--d:210ms"></i><i class="r" style="--x:150px;--w:200px;--t:66%;--c:#ffffff24;--d:280ms"></i><i class="r" style="--x:44px;--w:150px;--t:79%;--c:#93c5fd59;--d:350ms"></i><i class="r" style="--x:120px;--w:230px;--t:91%;--c:#ffffff2e;--d:420ms"></i><b></b></div><div class="in">
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Timeline tool</a>
+    <a href="how-i-work.html" aria-current="page">How I work with AI agents</a>
+  </nav>
+  <div class="top">
+    <h1>How I work with AI agents</h1>
+    <p>I’m a Product Owner in digital identity, where a wrong requirement can break the law. I run seven AI agents in Claude Code to draft and review product documents. This is one requirement, from request to spec.</p>
+  </div>
+  <ol class="plan">
+    <li class="" style="--i:0"><h2>Read the context files</h2><span>Assistant</span></li>
+    <li class="" style="--i:1"><h2>Ask five groups of questions</h2><span>Assistant</span></li>
+    <li class="me" style="--i:2"><h2>Answer them</h2><span>Me</span></li>
+    <li class="agent" style="--i:3"><h2>Draft the PRD</h2><span>PM agent</span></li>
+    <li class="agent" style="--i:4"><h2>Check it against the law</h2><span>Security agent</span></li>
+    <li class="agent" style="--i:5"><h2>Write the functional spec</h2><span>Docs agent</span></li>
+    <li class="agent" style="--i:6"><h2>Add technical limits</h2><span>Architect agent</span></li>
+    <li class="me" style="--i:7"><h2>Decide what gets sent</h2><span>Me</span></li>
+  </ol>
+</div></header>
+
+<main>
+<section class="band" id="flow"><div class="in">
+  <h2>The AI asks before it writes</h2>
+  <p class="lead">A new requirement never goes straight to a draft. The assistant reads the context files, then asks me about five things. It is told not to fill gaps with guesses.</p>
+  <dl class="asks">
+    <div><dt>Persona</dt><dd>Which of our five named personas is this for, and what is their actual problem?</dd></div>
+    <div><dt>Reason and deadline</dt><dd>Why now? Is the date set by a regulator, a contract or our own roadmap?</dd></div>
+    <div><dt>Regulation and data</dt><dd>Does it collect personal or biometric data? Which law applies?</dd></div>
+    <div><dt>Failure and fallback</dt><dd>What is the worst case if the system gets it wrong, and what happens next?</dd></div>
+    <div><dt>Scope</dt><dd>What is the smallest useful version, and what is left out this time?</dd></div>
+  </dl>
+</div></section>
+
+<section class="band pale" id="agents"><div class="in">
+  <h2>Seven agents, each with one job and a reading list</h2>
+  <p class="lead">Each agent runs in its own context and cannot see my conversation. It has to read the source files itself before it answers.</p>
+  <table>
+    <thead><tr><th scope="col">Agent</th><th scope="col">Its job</th><th scope="col">Reads first</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">product-manager</th><td>Drafts PRDs and User Stories</td><td data-l="Reads first">Personas, priorities, PRD template, domain notes</td></tr>
+      <tr><th scope="row">product-owner</th><td>Prioritizes the backlog and challenges requests</td><td data-l="Reads first">Priorities, critical-thinking questions</td></tr>
+      <tr><th scope="row">security-auditor</th><td>Looks for compliance gaps and threats</td><td data-l="Reads first">Regulatory file</td></tr>
+      <tr><th scope="row">documentation-writer</th><td>Writes functional specs and API docs</td><td data-l="Reads first">Spec template, architecture guide</td></tr>
+      <tr><th scope="row">architect</th><td>Sets performance, deployment and other technical limits</td><td data-l="Reads first">Regulatory file</td></tr>
+      <tr><th scope="row">ui-ux-designer</th><td>Builds and reviews mockups, with fake data only</td><td data-l="Reads first">A searchable library of design patterns</td></tr>
+      <tr><th scope="row">regulatory-watch</th><td>Looks for new or replaced laws and cites the source</td><td data-l="Reads first">Regulatory file, legal must-haves</td></tr>
+    </tbody>
+  </table>
+
+  <div class="split">
+    <div>
+      <h3>An agent is a short text file</h3>
+      <p>The description tells the assistant when to call it. The tools line limits what it can do. The reading list comes before any instructions about the job.</p>
+      <p>Every answer ends with the agent used and the files it read, so I can see what the answer is based on.</p>
+    </div>
+    <pre tabindex="0" aria-label="Shortened example of an agent file">---
+name: security-auditor
+description: Reviews biometric security and regulatory compliance. Triggers on biometric, liveness, encryption, compliance...
+tools: Read, Grep, Glob, Bash, Edit, Write
+---
+
+## Read before you start
+You cannot see the main conversation.
+- Regulatory_Compliance.md
+
+## End every answer with
+Agent: security-auditor.md
+Files read: [list]</pre>
+  </div>
+
+  <div class="split">
+    <div>
+      <h3>Reviewers don’t get my excuses</h3>
+      <p>A review request contains the file, the feature and the question. It leaves out why I chose something and how close the deadline is, because that nudges the reviewer to agree.</p>
+      <p>All the agents run on the same model, so this reduces bias but does not remove it. I still read the result myself.</p>
+    </div>
+    <div class="prompts">
+      <figure class="no"><figcaption>Not allowed</figcaption><p>“Review this PRD. We used opt-out consent because the deadline is tight, so it’s probably fine.”</p></figure>
+      <figure><figcaption>Allowed</figcaption><p>“Review the compliance of PRD.md for the device re-registration feature.”</p></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="documents"><div class="in">
+  <h2>Documents are how I brief the AI</h2>
+  <p class="lead">I keep the context in files instead of explaining it again in every chat. Each file answers one kind of question and has a set moment when it is read.</p>
+  <table>
+    <thead><tr><th scope="col">File or folder</th><th scope="col">What it tells the AI</th><th scope="col">When it is read</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>CLAUDE.md</code></th><td>Where things are, which agent does what, and the rules that always apply</td><td data-l="When it is read">Every session</td></tr>
+      <tr><th scope="row"><code>instruction.md</code></th><td>The full working agreement: principles, workflow, question list, output format</td><td data-l="When it is read">Start of a session</td></tr>
+      <tr><th scope="row"><code>User_Personas.md</code>, <code>MoSCoW.md</code>, <code>Critical_Thinking.md</code></th><td>Who we build for, what cannot be cut, and what to challenge</td><td data-l="When it is read">Every new requirement</td></tr>
+      <tr><th scope="row"><code>Regulatory_Compliance.md</code></th><td>Which laws apply, with a dated log of every review</td><td data-l="When it is read">Anything with biometrics, personal data or payments</td></tr>
+      <tr><th scope="row"><code>PRD_template.md</code>, <code>SPEC_template.md</code></th><td>The shape of a finished document</td><td data-l="When it is read">Before writing one</td></tr>
+      <tr><th scope="row"><code>knowledge/</code></th><td>Business and technical background</td><td data-l="When it is read">Looked up by topic</td></tr>
+      <tr><th scope="row"><code>.claude/agents/</code></th><td>One file per agent: job, tools, reading list</td><td data-l="When it is read">When that agent is called</td></tr>
+      <tr><th scope="row">Memory</th><td>My corrections and past decisions, each with the reason</td><td data-l="When it is read">Later sessions, when relevant</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band arch" id="control"><div class="in">
+  <h2>Some steps are not left to judgment</h2>
+  <p class="lead">If a request touches biometrics, personal data or payments, the security agent is called even when I don’t ask. If the regulatory file is more than 90 days old, I get a warning at the start of the session.</p>
+  <div class="split">
+    <h3>What the first regulatory review found</h3>
+    <div>
+      <p>In September 2026, the regulatory agent compared our reference file with current Vietnamese law. Five of the laws and regulations we were citing had been replaced or were no longer in force.</p>
+      <p>The agent reported them with a proposed action for each. I approved the rewrite, and the file now records when each law was last checked.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+  <h2>What I don’t hand over</h2>
+  <p class="lead">I chose not to build agents that pick their own work. That only pays off when tasks repeat and can’t be predicted. Mine arrive a few times a month, and an unnoticed mistake costs too much.</p>
+  <div class="keep">
+    <div><h3>The legal baseline</h3><p>Agents can propose changes to our regulatory requirements. I decide.</p></div>
+    <div><h3>Anything sent outside</h3><p>The assistant asks whether a finished document will leave the team, and offers a review first.</p></div>
+    <div><h3>Real customer data</h3><p>Decisions about it are never left to an agent. Mockups use made-up names and numbers.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">Examples are translated from Vietnamese and shortened. The working repository is private, so product and client details are left out. <a href="https://github.com/phuong961">Author’s GitHub</a></div></footer>
+</body>
+</html>
