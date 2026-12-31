@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="band hero"><div class="decor" aria-hidden="true"><i class="l" style="--x:40px;--w:210px;--t:9%;--c:#ffffff2e;--d:0ms"></i><i class="l" style="--x:130px;--w:150px;--t:21%;--c:#5eead466;--d:70ms"></i><i class="l" style="--x:28px;--w:120px;--t:33%;--c:#ffffff24;--d:140ms"></i><i class="l" style="--x:90px;--w:260px;--t:46%;--c:#93c5fd66;--d:210ms"></i><i class="l" style="--x:36px;--w:170px;--t:59%;--c:#fbbf2480;--d:280ms"></i><i class="l" style="--x:150px;--w:190px;--t:72%;--c:#ffffff2e;--d:350ms"></i><i class="l" style="--x:50px;--w:130px;--t:85%;--c:#5eead459;--d:420ms"></i><i class="r" style="--x:60px;--w:240px;--t:15%;--c:#93c5fd66;--d:0ms"></i><i class="r" style="--x:30px;--w:110px;--t:28%;--c:#fbbf2480;--d:70ms"></i><i class="r" style="--x:110px;--w:220px;--t:40%;--c:#ffffff2e;--d:140ms"></i><i class="r" style="--x:36px;--w:180px;--t:53%;--c:#5eead466;--d:210ms"></i><i class="r" style="--x:150px;--w:200px;--t:66%;--c:#ffffff24;--d:280ms"></i><i class="r" style="--x:44px;--w:150px;--t:79%;--c:#93c5fd59;--d:350ms"></i><i class="r" style="--x:120px;--w:230px;--t:91%;--c:#ffffff2e;--d:420ms"></i><b></b></div><div class="in">
@@ -20,18 +20,63 @@
   </nav>
   <div class="top">
     <h1>How I work with AI agents</h1>
-    <p>I’m a Product Owner in digital identity, where a wrong requirement can break the law. I run seven AI agents in Claude Code to draft and review product documents. This is one requirement, from request to spec.</p>
+    <p>I’m a Product Owner in digital identity, where a wrong requirement can break the law. I run seven AI agents in Claude Code to draft and review product documents. Watch one requirement go from request to spec.</p>
   </div>
-  <ol class="plan">
-    <li class="" style="--i:0"><h2>Read the context files</h2><span>Assistant</span></li>
-    <li class="" style="--i:1"><h2>Ask five groups of questions</h2><span>Assistant</span></li>
-    <li class="me" style="--i:2"><h2>Answer them</h2><span>Me</span></li>
-    <li class="agent" style="--i:3"><h2>Draft the PRD</h2><span>PM agent</span></li>
-    <li class="agent" style="--i:4"><h2>Check it against the law</h2><span>Security agent</span></li>
-    <li class="agent" style="--i:5"><h2>Write the functional spec</h2><span>Docs agent</span></li>
-    <li class="agent" style="--i:6"><h2>Add technical limits</h2><span>Architect agent</span></li>
-    <li class="me" style="--i:7"><h2>Decide what gets sent</h2><span>Me</span></li>
-  </ol>
+  <div class="run" id="run">
+    <div class="bar"><p>Step <span id="n">1</span> of 8: <span id="t">Read the context files</span></p><button class="btn" id="play" type="button" hidden>Pause</button></div>
+    <ol class="steps">
+      <li class=""><button type="button" aria-current=step><i></i>Read the context files</button></li>
+      <li class=""><button type="button"><i></i>Ask five groups of questions</button></li>
+      <li class="me"><button type="button"><i></i>Answer them</button></li>
+      <li class="agent"><button type="button"><i></i>Draft the PRD</button></li>
+      <li class="agent"><button type="button"><i></i>Check it against the law</button></li>
+      <li class="agent"><button type="button"><i></i>Write the functional spec</button></li>
+      <li class="agent"><button type="button"><i></i>Add technical limits</button></li>
+      <li class="me"><button type="button"><i></i>Decide what gets sent</button></li>
+    </ol>
+    <div class="stage">
+      <section class="scene  on" aria-label="Step 1: Read the context files">
+        <ul class="files" aria-label="Input"><li style="--n:0">User_<wbr>Personas.md</li><li style="--n:1">MoSCoW.md</li><li style="--n:2">Critical_<wbr>Thinking.md</li><li style="--n:3">Regulatory_<wbr>Compliance.md</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>Assistant</h2><ul><li style="--n:0">Finds who the request is for</li><li style="--n:1">Notes what the law already fixes</li><li style="--n:2">Picks what to challenge</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>Context for the request</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene " aria-label="Step 2: Ask five groups of questions">
+        <ul class="files" aria-label="Input"><li style="--n:0">The request</li><li style="--n:1">Context for the request</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>Assistant</h2><ul><li style="--n:0">Asks who needs it and why now</li><li style="--n:1">Asks about data and failure</li><li style="--n:2">Waits. No draft yet.</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>Questions for me</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene me" aria-label="Step 3: Answer them">
+        <ul class="files" aria-label="Input"><li style="--n:0">Questions for me</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>Me</h2><ul><li style="--n:0">Explain the real problem</li><li style="--n:1">Set the deadline</li><li style="--n:2">Decide what is out of scope</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>Answers and scope</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene agent" aria-label="Step 4: Draft the PRD">
+        <ul class="files" aria-label="Input"><li style="--n:0">Answers and scope</li><li style="--n:1">User_<wbr>Personas.md</li><li style="--n:2">PRD_<wbr>template.md</li><li style="--n:3">knowledge/</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>product-manager</h2><ul><li style="--n:0">Maps the customer journey</li><li style="--n:1">Defines failures and fallbacks</li><li style="--n:2">Writes acceptance criteria</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>PRD draft</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene agent" aria-label="Step 5: Check it against the law">
+        <ul class="files" aria-label="Input"><li style="--n:0">PRD draft</li><li style="--n:1">Regulatory_<wbr>Compliance.md</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>security-auditor</h2><ul><li style="--n:0">Compares each flow with the law</li><li style="--n:1">Thinks like an attacker</li><li style="--n:2">Lists what is missing</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>Compliance gaps</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene agent" aria-label="Step 6: Write the functional spec">
+        <ul class="files" aria-label="Input"><li style="--n:0">PRD draft</li><li style="--n:1">Compliance gaps</li><li style="--n:2">SPEC_<wbr>template.md</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>documentation-writer</h2><ul><li style="--n:0">Turns use cases into functions</li><li style="--n:1">Adds the legal requirements</li><li style="--n:2">Follows the spec template</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>Functional spec (FRD)</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene agent" aria-label="Step 7: Add technical limits">
+        <ul class="files" aria-label="Input"><li style="--n:0">Functional spec (FRD)</li><li style="--n:1">Regulatory_<wbr>Compliance.md</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>architect</h2><ul><li style="--n:0">Sets speed and uptime targets</li><li style="--n:1">Checks deployment limits</li><li style="--n:2">Flags design risks</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>Full spec (SRS)</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+      <section class="scene me" aria-label="Step 8: Decide what gets sent">
+        <ul class="files" aria-label="Input"><li style="--n:0">PRD draft</li><li style="--n:1">Full spec (SRS)</li></ul><div class="wire" aria-hidden="true"><i></i></div>
+        <div class="worker"><h2>Me</h2><ul><li style="--n:0">Read the result</li><li style="--n:1">Ask for changes</li><li style="--n:2">Choose who receives it</li></ul></div><div class="wire b" aria-hidden="true"><i></i></div>
+        <div class="out"><b>My decision</b><s style="--n:0"></s><s style="--n:1"></s><s style="--n:2"></s></div>
+      </section>
+    </div>
+  </div>
 </div></header>
 
 <main>
@@ -48,20 +93,17 @@
 </div></section>
 
 <section class="band pale" id="agents"><div class="in">
-  <h2>Seven agents, each with one job and a reading list</h2>
-  <p class="lead">Each agent runs in its own context and cannot see my conversation. It has to read the source files itself before it answers.</p>
-  <table>
-    <thead><tr><th scope="col">Agent</th><th scope="col">Its job</th><th scope="col">Reads first</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">product-manager</th><td>Drafts PRDs and User Stories</td><td data-l="Reads first">Personas, priorities, PRD template, domain notes</td></tr>
-      <tr><th scope="row">product-owner</th><td>Prioritizes the backlog and challenges requests</td><td data-l="Reads first">Priorities, critical-thinking questions</td></tr>
-      <tr><th scope="row">security-auditor</th><td>Looks for compliance gaps and threats</td><td data-l="Reads first">Regulatory file</td></tr>
-      <tr><th scope="row">documentation-writer</th><td>Writes functional specs and API docs</td><td data-l="Reads first">Spec template, architecture guide</td></tr>
-      <tr><th scope="row">architect</th><td>Sets performance, deployment and other technical limits</td><td data-l="Reads first">Regulatory file</td></tr>
-      <tr><th scope="row">ui-ux-designer</th><td>Builds and reviews mockups, with fake data only</td><td data-l="Reads first">A searchable library of design patterns</td></tr>
-      <tr><th scope="row">regulatory-watch</th><td>Looks for new or replaced laws and cites the source</td><td data-l="Reads first">Regulatory file, legal must-haves</td></tr>
-    </tbody>
-  </table>
+  <div class="head"><div><h2>Seven agents, each with one job and a reading list</h2>
+  <p class="lead">Each agent runs in its own context and cannot see my conversation. It has to read the source files itself before it answers.</p></div><button class="btn" id="still" type="button" hidden>Pause drawings</button></div>
+  <ul class="crew" id="crew">
+    <li><svg viewBox="0 0 480 150" aria-hidden="true"><rect x="24" y="46" width="132" height="54" rx="10" class="w"/><text x="40" y="69" class="tx">Answers</text><rect x="40" y="79" width="92" height="6" rx="3" class="g"/><path class="ln" d="M168 73h44m-8-7 8 7-8 7"/><rect x="228" y="14" width="228" height="122" rx="8" class="w"/><text x="244" y="38" class="tx">Persona</text><rect x="314" y="30" width="96" height="8" rx="4" class="bl a write" style="--n:0"/><text x="244" y="64" class="tx">Journey</text><rect x="314" y="56" width="118" height="8" rx="4" class="bl a write" style="--n:2"/><text x="244" y="90" class="tx">Failures</text><rect x="314" y="82" width="80" height="8" rx="4" class="bl a write" style="--n:4"/><text x="244" y="116" class="tx">Criteria</text><rect x="314" y="108" width="108" height="8" rx="4" class="bl a write" style="--n:6"/></svg><div><h3>product-manager</h3><p>Drafts PRDs and User Stories from my answers.</p><p><b>Reads first:</b> personas, priorities, PRD template, domain notes</p></div></li>
+    <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="12" y="14" width="68" height="122" rx="8" class="w"/><text x="22" y="33" class="tx">Must</text><rect x="86" y="14" width="68" height="122" rx="8" class="w"/><text x="96" y="33" class="tx">Should</text><rect x="160" y="14" width="68" height="122" rx="8" class="w"/><text x="170" y="33" class="tx">Could</text><rect x="19" y="43" width="54" height="24" rx="4" class="te"/><text x="27" y="59" class="tx">Law</text><rect x="93" y="43" width="54" height="24" rx="4" class="g"/><rect x="19" y="75" width="54" height="24" rx="4" class="am a demote"/></svg><div><h3>product-owner</h3><p>Sorts the backlog and challenges requests. Legal items stay put.</p><p><b>Reads first:</b> priorities, critical-thinking questions</p></div></li>
+    <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="60" y="12" width="120" height="126" rx="8" class="w"/><rect x="76" y="28" width="84" height="8" rx="4" class="g"/><rect x="76" y="49" width="70" height="8" rx="4" class="g"/><rect x="76" y="70" width="88" height="8" rx="4" class="g"/><rect x="76" y="91" width="60" height="8" rx="4" class="g"/><rect x="76" y="112" width="78" height="8" rx="4" class="g"/><rect x="76" y="49" width="70" height="8" rx="4" class="re a appear" style="--n:2"/><rect x="76" y="91" width="60" height="8" rx="4" class="re a appear" style="--n:5"/><g class="a appear" style="--n:2"><circle cx="162" cy="53" r="8" class="re"/><text x="162" y="57" text-anchor="middle" fill="#fff">!</text></g><g class="a appear" style="--n:5"><circle cx="162" cy="95" r="8" class="re"/><text x="162" y="99" text-anchor="middle" fill="#fff">!</text></g><rect x="48" y="20" width="144" height="4" rx="2" class="bl a scan"/></svg><div><h3>security-auditor</h3><p>Scans a document for compliance gaps and threats.</p><p><b>Reads first:</b> regulatory file</p></div></li>
+    <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="20" y="30" width="64" height="90" rx="6" class="w"/><rect x="30" y="44" width="44" height="6" rx="3" class="g"/><rect x="30" y="60" width="34" height="6" rx="3" class="g"/><rect x="30" y="76" width="42" height="6" rx="3" class="g"/><rect x="30" y="92" width="28" height="6" rx="3" class="g"/><path class="ln" d="M92 75h20m-7-6 7 6-7 6"/><rect x="122" y="12" width="98" height="126" rx="6" class="w"/><text x="132" y="36" class="tx">1.</text><rect x="148" y="28" width="58" height="8" rx="4" class="te a write" style="--n:0"/><text x="132" y="63" class="tx">2.</text><rect x="148" y="55" width="46" height="8" rx="4" class="te a write" style="--n:2"/><text x="132" y="90" class="tx">3.</text><rect x="148" y="82" width="60" height="8" rx="4" class="te a write" style="--n:4"/><text x="132" y="117" class="tx">4.</text><rect x="148" y="109" width="40" height="8" rx="4" class="te a write" style="--n:6"/></svg><div><h3>documentation-writer</h3><p>Turns a PRD into a numbered functional spec.</p><p><b>Reads first:</b> spec template, architecture guide</p></div></li>
+    <li><svg viewBox="0 0 240 150" aria-hidden="true"><path class="ln a write" d="M62 75h36"/><path class="ln a write" style="--n:2" d="M142 75h36"/><g class="a appear" style="--n:0"><rect x="18" y="53" width="44" height="44" rx="8" class="w"/><rect x="28" y="64" width="24" height="6" rx="3" class="bl"/><rect x="28" y="78" width="16" height="6" rx="3" class="g"/></g><g class="a appear" style="--n:1"><rect x="98" y="53" width="44" height="44" rx="8" class="w"/><rect x="108" y="64" width="24" height="6" rx="3" class="bl"/><rect x="108" y="78" width="16" height="6" rx="3" class="g"/></g><g class="a appear" style="--n:2"><rect x="178" y="53" width="44" height="44" rx="8" class="w"/><rect x="188" y="64" width="24" height="6" rx="3" class="bl"/><rect x="188" y="78" width="16" height="6" rx="3" class="g"/></g><circle cx="42" cy="75" r="6" class="am a packet"/><text x="120" y="124" class="tx" text-anchor="middle">Speed, uptime, limits</text></svg><div><h3>architect</h3><p>Sets performance, deployment and other technical limits.</p><p><b>Reads first:</b> regulatory file</p></div></li>
+    <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="78" y="8" width="84" height="134" rx="12" class="w"/><rect x="88" y="20" width="64" height="14" rx="4" class="bl a appear"/><circle cx="120" cy="58" r="15" class="am a appear" style="--n:1.5"/><rect x="92" y="82" width="56" height="7" rx="3" class="g a write" style="--n:3"/><rect x="100" y="95" width="40" height="7" rx="3" class="g a write" style="--n:4"/><rect x="88" y="114" width="64" height="16" rx="5" class="te a appear" style="--n:5.5"/></svg><div><h3>ui-ux-designer</h3><p>Builds and reviews mockups, with fake data only.</p><p><b>Reads first:</b> a searchable library of design patterns</p></div></li>
+    <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="16" y="36" width="92" height="78" rx="8" class="w"/><text x="28" y="60" class="tx">Old law</text><rect x="28" y="72" width="64" height="6" rx="3" class="g"/><rect x="28" y="86" width="46" height="6" rx="3" class="g"/><rect x="24" y="54" width="58" height="3" rx="1" class="re a write" style="--n:2"/><g class="a newlaw"><rect x="132" y="36" width="92" height="78" rx="8" class="w"/><text x="144" y="60" class="tx">New law</text><rect x="144" y="72" width="64" height="6" rx="3" class="te"/><rect x="144" y="86" width="46" height="6" rx="3" class="te"/></g><path class="ln" d="M112 75h14m-6-5 6 5-6 5"/></svg><div><h3>regulatory-watch</h3><p>Finds replaced or new laws and cites the source.</p><p><b>Reads first:</b> regulatory file, legal must-haves</p></div></li>
+  </ul>
 
   <div class="split">
     <div>
@@ -138,5 +180,38 @@ Files read: [list]</pre>
 </div></section>
 </main>
 <footer><div class="in">Examples are translated from Vietnamese and shortened. The working repository is private, so product and client details are left out. <a href="https://github.com/phuong961">Author’s GitHub</a></div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const run = $('run'), play = $('play'), crew = $('crew'), still = $('still');
+  const steps = [...run.querySelectorAll('.steps button')], scenes = [...run.querySelectorAll('.scene')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let now = 0;
+  const show = i => {
+    now = i;
+    steps.forEach((b, k) => {
+      b.classList.toggle('done', k < i);
+      if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    scenes.forEach((s, k) => s.classList.toggle('on', k === i));
+    $('n').textContent = i + 1;
+    $('t').textContent = steps[i].textContent;
+  };
+  const auto = on => { run.classList.toggle('auto', on); play.textContent = on ? 'Pause' : 'Play'; };
+  // The progress bar is the clock: when it is full, the next step starts.
+  run.addEventListener('animationend', e => { if (e.animationName === 'fill') show((now + 1) % steps.length); });
+  steps.forEach((b, i) => b.addEventListener('click', () => { auto(false); show(i); }));
+  play.addEventListener('click', () => auto(!run.classList.contains('auto')));
+  let stopped = false, seen = false;
+  const hold = () => crew.classList.toggle('hold', stopped || !seen);
+  still.addEventListener('click', () => { stopped = !stopped; still.textContent = stopped ? 'Play drawings' : 'Pause drawings'; hold(); });
+  if (!calm) {
+    play.hidden = still.hidden = false;
+    auto(true);
+    new IntersectionObserver(([e]) => run.classList.toggle('hold', !e.isIntersecting)).observe(run);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; hold(); }).observe(crew);
+  }
+}
+</script>
 </body>
 </html>
