@@ -76,18 +76,28 @@ footer{padding:32px max(5vw,16px);color:var(--mute);font-size:15px}
 .bar p{font-size:15px;color:var(--mute)}
 .btn{flex:none;padding:8px 16px;border:1px solid #a9bbe6;border-radius:8px;background:#fff;color:var(--deep);font:600 14px/1.4 inherit;font-family:inherit;cursor:pointer}
 .btn:hover{background:var(--pale)}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0;padding:0}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:0;padding:0}
 .steps button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:8px 4px 8px 0;border:0;background:none;color:var(--mute);font:13px/1.4 inherit;font-family:inherit;text-align:left;vertical-align:top;cursor:pointer}
 .steps button:hover,.steps [aria-current]{color:var(--ink)}
 .steps [aria-current]{font-weight:600}
-.steps i{display:block;flex:none;width:100%;height:10px;margin-bottom:8px;border-radius:5px;background:#dfe6f7;overflow:hidden}
+.steps i{display:block;flex:none;width:100%;height:10px;margin-bottom:8px;border-radius:5px;background:#dfe6f7;background:color-mix(in srgb,var(--who) 28%,#fff);overflow:hidden}
 .steps i::after{content:"";display:block;height:100%;border-radius:5px;background:var(--who);transform:scaleX(0);transform-origin:left}
 .steps .done i::after,.steps [aria-current] i::after{transform:none}
 .auto .steps [aria-current] i::after{animation:fill 5.5s linear}
+.auto .steps .long [aria-current] i::after{animation-duration:9s}
+.key{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px}
+.key span{display:flex;gap:10px;align-items:baseline}
+.key i{flex:none;width:22px;height:12px;border-radius:4px;background:var(--who)}
+.demo{padding:14px}
+.phone{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;text-align:center}
+.phone strong,.phone span{display:block;font-size:14px;line-height:1.4}
+.phone span{min-height:2.8em;margin-top:2px;font-size:13px;color:var(--mute)}
+.phone button{width:100%;margin-top:8px;padding:9px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.phone button:hover{background:var(--deep)}
 @keyframes fill{from{transform:scaleX(0)}}
 .run,.steps li{--who:var(--deep);--on:#fff}
-.steps .agent,.scene.agent{--who:#2dd4bf;--on:var(--ink)}
-.steps .me,.scene.me{--who:#fbbf24;--on:var(--ink)}
+.steps .agent,.scene.agent,.key .agent{--who:#2dd4bf;--on:var(--ink)}
+.steps .me,.scene.me,.key .me{--who:#fbbf24;--on:var(--ink)}
 .stage{display:grid;margin-top:16px;padding:28px;border-radius:10px;background:var(--pale)}
 .scene{grid-area:1/1;visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.35fr) 64px minmax(0,1fr);align-items:center}
 .scene.on{visibility:visible}

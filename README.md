@@ -1,6 +1,6 @@
 # Timeline Management Tool
 
-A timeline tool for POs and PMs: see every project on one Gantt chart, manage User Stories on a drag-and-drop board, and push changes to Jira.
+I built this timeline tool to manage projects for a team of about 20 people. It connects to Jira to make Agile/Scrum project management easier: see every project on one Gantt chart, manage User Stories on a drag-and-drop board, and push changes to Jira.
 
 **Project page:** https://phuong961.github.io/timeline-showcase/
 
