@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart OTP mockup</title>
+<meta name="description" content="A clickable mockup of a made-up app that approves payments with Smart OTP. Each PRD rule lights up when a screen uses it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2563eb;--deep:#1b3fae;--ink:#111827;--mute:#4b5568;--line:#d5dcec;--pale:#eaf0ff;--red:#b91c1c;--teal:#0f766e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+[hidden]{display:none!important}
+.page{max-width:1480px;margin:auto;padding:24px max(3vw,16px) 40px}
+.page>header{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.015em}
+header p{color:var(--mute)}
+header a{color:var(--deep);font-weight:600}
+.desk{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr) 348px;gap:36px;align-items:center}
+h2{font-size:19px}
+
+.rules ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:r;display:grid;gap:4px}
+.rules li{position:relative;padding:11px 12px 11px 50px;border-radius:10px;color:var(--mute);line-height:1.4;transition:background .3s,color .3s}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:10px;top:9px;width:27px;height:27px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #b7c6ec;text-align:center;font-weight:600;font-size:14px;line-height:27px;transition:background .3s}
+.rules .seen{color:var(--ink)}
+.rules .seen::before{background:#99f6e4;box-shadow:none;color:var(--ink)}
+.rules .now{background:#fde68a;color:var(--ink);font-weight:600}
+.rules .now::before{background:#fff}
+.tools{margin-top:20px;padding-top:18px;border-top:1px solid #bccbee;display:grid;gap:12px}
+.switch{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:10px;background:#d3defa}
+.switch button{padding:9px;border:0;border-radius:7px;background:none;font-size:15px}
+.switch [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px #1b3fae40}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.plain{padding:8px 14px;border:1px solid #a9bbe6;border-radius:8px;background:#fff;color:var(--deep);font-size:15px;font-weight:600}
+.hint{font-size:15px;color:var(--mute)}
+.hint b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.shop{border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #cbd7f2,0 20px 50px #1b3fae24}
+.url{display:flex;gap:7px;align-items:center;padding:11px 16px;background:#dfe7fa;font-size:14px;color:var(--mute)}
+.url i{width:11px;height:11px;border-radius:50%;background:#a9bbe6}
+.url span{margin-left:10px;padding:3px 14px;border-radius:6px;background:#fff;flex:1}
+.cart{padding:30px 34px 34px;min-height:520px;display:flex;flex-direction:column}
+.cart h2{font-size:25px}
+.item{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:center;margin:20px 0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.item svg{width:88px;height:72px;border-radius:10px;background:#fef3c7}
+.item b,.item span{display:block}
+.item span{color:var(--mute)}
+.cart .state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.state h3{font-size:20px}
+.state p{color:var(--mute);max-width:36ch}
+.main{width:100%;padding:13px 20px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600}
+.main:hover{background:var(--deep)}
+.state .main{max-width:320px}
+.wait{width:46px;height:46px;border-radius:50%;border:5px solid #d3defa;border-top-color:var(--blue);animation:spin 1s linear infinite}
+.qr{width:164px;height:164px;padding:10px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.entry{display:grid;gap:10px;width:100%;max-width:320px}
+.entry input{width:100%;padding:10px;border:2px solid #8ea6de;border-radius:10px;text-align:center;font-size:27px;font-weight:600;letter-spacing:.24em;font-variant-numeric:tabular-nums}
+.err{color:var(--red)!important;font-weight:600}
+
+.phone{width:348px;height:704px;padding:11px;border-radius:50px;background:#0b1638;box-shadow:0 24px 60px #0b1f5c59}
+.glass{position:relative;display:flex;flex-direction:column;height:100%;border-radius:40px;background:#fff;overflow:hidden}
+.status{display:flex;justify-content:space-between;padding:13px 26px 8px;font-size:14px;font-weight:600}
+.view{flex:1;display:flex;flex-direction:column;padding:12px 22px 24px;animation:enter .32s cubic-bezier(.2,.8,.2,1)}
+.view h3{font-size:23px;line-height:1.25;letter-spacing:-.01em}
+.view p{color:var(--mute)}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.acts{display:grid;gap:9px;margin-top:auto}
+.no{width:100%;padding:11px;border:0;border-radius:10px;background:#fee2e2;color:#991b1b;font-weight:600}
+.soft{width:100%;padding:11px;border:0;border-radius:10px;background:var(--pale);color:var(--deep);font-weight:600}
+.logo{display:flex;gap:9px;align-items:center;font-weight:700}
+.logo svg{width:28px;height:28px}
+.card{margin:18px 0;padding:20px;border-radius:16px;background:var(--deep);color:#fff}
+.card p{color:#dbe5ff;font-size:15px}
+.card b{display:block;margin-top:2px;font-size:19px}
+.card .on{display:flex;gap:8px;align-items:center;margin-top:24px;font-size:15px}
+.card .on::before{content:"";width:10px;height:10px;border-radius:50%;background:#2dd4bf}
+.push{position:absolute;z-index:2;left:10px;right:10px;top:42px;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:13px 14px;border:0;border-radius:18px;background:#fff;text-align:left;font-size:14px;line-height:1.35;box-shadow:0 0 0 1px var(--line),0 14px 36px #0b1f5c52;animation:drop .55s cubic-bezier(.2,.9,.3,1.15)}
+.push svg{width:34px;height:34px}
+.push b,.push span{display:block}
+.view .sum{color:var(--ink);margin:20px 0 4px;font-size:31px;font-weight:700;letter-spacing:-.02em}
+.facts{margin-top:16px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}
+.facts dd{text-align:right;font-weight:600}
+.dots{display:flex;justify-content:center;gap:14px;margin:26px 0 8px}
+.dots i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2px #8ea6de;transition:background .1s,transform .15s}
+.dots .f{background:var(--blue);box-shadow:none;transform:scale(1.15)}
+.dots.bad{animation:shake .4s}
+.msg{min-height:3em;text-align:center;font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:auto}
+.keys button{height:58px;border:0;border-radius:14px;background:var(--pale);font-size:22px;font-weight:600;transition:background .15s}
+.keys button:hover{background:#d3defa}
+.keys button:active,.keys .hit{background:#93b4fb}
+.keys .wide{font-size:15px}
+.ring{position:relative;width:216px;height:216px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke:#dfe7fa}
+.ring .t{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring.low .t{stroke:#dc2626}
+.ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.code{display:flex;font-size:35px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.code span{animation:digit .35s calc(var(--n)*70ms) cubic-bezier(.2,.9,.3,1.3) backwards}
+.code span:nth-child(3){margin-right:10px}
+.send{width:200px;height:6px;border-radius:3px;background:#dfe7fa;overflow:hidden}
+.send i{display:block;height:100%;background:var(--blue);transform-origin:left;animation:fill 1.9s linear both}
+.mark{width:92px;height:92px;animation:pop .45s cubic-bezier(.2,.9,.3,1.25)}
+.mark path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;animation:draw .5s .25s ease-out backwards}
+.cam{position:relative;width:230px;height:230px;display:grid;place-items:center;border-radius:24px;background:#0b1638;overflow:hidden}
+.cam .qr{background:#fff;box-shadow:none;width:150px;height:150px}
+.cam::after{content:"";position:absolute;left:24px;right:24px;top:30px;height:3px;border-radius:2px;background:#2dd4bf;animation:scan 1.5s ease-in-out both}
+@keyframes enter{from{opacity:0;transform:translateX(26px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-110px)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes digit{from{opacity:0;transform:translateY(16px)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes draw{from{stroke-dashoffset:90}}
+@keyframes scan{50%{transform:translateY(165px)}}
+@media(max-width:1160px){
+ .desk{grid-template-columns:minmax(0,1fr) 348px;gap:32px}
+ .rules{grid-column:1/-1;order:3}
+ .rules ol{grid-template-columns:1fr 1fr;gap:4px 24px}
+}
+@media(max-width:760px){
+ .desk{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .shop,.rules{width:100%}
+ .cart{padding:22px 20px;min-height:430px}
+ .rules ol{grid-template-columns:minmax(0,1fr)}
+ .phone{width:min(348px,100%)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div><h1>Smart OTP mockup</h1><p>A made-up app, shop and customer. No real payment or sign-in happens here.</p></div>
+    <a href="how-i-work.html#mockup">Back to How I work</a>
+  </header>
+  <main class="desk">
+    <section class="rules" aria-labelledby="rt">
+      <h2 id="rt">Rules from the PRD</h2>
+      <ol id="rules">
+        <li>Show the shop, amount and place before asking for a PIN</li>
+        <li>One code works for one payment only</li>
+        <li>A code stops working after 30 seconds</li>
+        <li>Five wrong PINs lock Smart OTP on this phone</li>
+        <li>With no internet, scan and type the code instead</li>
+        <li>“This wasn’t me” stops the payment at once</li>
+      </ol>
+      <div class="tools">
+        <div class="switch" role="group" aria-label="Phone connection">
+          <button type="button" data-net="online" aria-pressed="true">Phone online</button>
+          <button type="button" data-net="offline" aria-pressed="false">Phone offline</button>
+        </div>
+        <p class="hint">Demo PIN: <b>246810</b>. Don’t enter a real PIN.</p>
+        <div class="row"><button class="plain" type="button" data-do="reset">Start over</button><button class="plain" type="button" data-do="skip" id="skip" hidden>Skip 30 seconds</button></div>
+      </div>
+    </section>
+    <section class="shop" aria-label="Shop checkout page">
+      <div class="url" aria-hidden="true"><i></i><i></i><i></i><span>noribikes.example/checkout</span></div>
+      <div class="cart">
+        <h2>Nori Bikes checkout</h2>
+        <div class="item"><svg viewBox="0 0 88 72" aria-hidden="true"><path d="M14 46c0-20 13-31 30-31s30 11 30 31z" fill="#2563eb"/><path d="M12 46h66v6H12z" fill="#1b3fae"/><path d="M30 20l-5 18M44 16v22M58 20l5 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><div><b>City bike helmet</b><span>1,250,000 VND</span></div></div>
+        <div class="state" id="shop" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="phone" aria-label="Customer’s phone"><div class="glass">
+      <div class="status"><span>9:41</span><span id="net">5G</span></div>
+      <div id="push"></div>
+      <div id="view" style="display:contents"></div>
+    </div></section>
+  </main>
+</div>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const PIN = '246810', LIFE = 30, TRIES = 5;
+  const logo = '<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#2563eb"/><circle cx="17" cy="13" r="5.5" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M17 19v8h5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const mark = ok => `<svg class="mark" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="46" fill="${ok ? '#0f766e' : '#b91c1c'}"/><path d="${ok ? 'M27 47l13 13 25-27' : 'M32 32l28 28M60 32l-28 28'}"/></svg>`;
+  // A drawing that looks like a QR code. It holds no data.
+  const qr = (() => {
+    const n = 21, corner = (x, y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+    let d = '', seed = 7;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      if (!corner(x, y) && seed / 2147483648 > .52) d += `M${x} ${y}h1v1h-1z`;
+    }
+    const eye = (x, y) => `<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z"/>`;
+    return `<svg class="qr" viewBox="0 0 21 21" role="img" aria-label="QR code"><path d="${d}"/>${eye(0, 0)}${eye(14, 0)}${eye(0, 14)}</svg>`;
+  })();
+
+  let offline = false, pin = '', wrong = 0, code = '', ends = 0, timers = [], tick = 0;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const stop = () => { timers.forEach(clearTimeout); timers = []; clearInterval(tick); $('skip').hidden = true; };
+  const rule = (...ids) => [...$('rules').children].forEach((li, i) => {
+    const on = ids.includes(i + 1);
+    li.classList.toggle('now', on);
+    if (on) li.classList.add('seen');
+  });
+  const view = html => {
+    const inside = $('view').contains(document.activeElement) || $('push').contains(document.activeElement);
+    $('push').innerHTML = '';
+    $('view').innerHTML = `<div class="view">${html}</div>`;
+    if (inside) { const h = $('view').querySelector('h3'); if (h) { h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); } }
+  };
+  // On a narrow screen the shop and the phone are stacked, so bring the next one into view.
+  const look = s => { if (innerWidth <= 760) document.querySelector(s).scrollIntoView({ block: 'start' }); };
+  const shop = html => { $('shop').innerHTML = html; };
+  const newCode = () => {
+    let next;
+    do next = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0'); while (next === code);
+    return next;
+  };
+  const digits = () => `<div class="code" aria-label="${code}">${[...code].map((c, i) => `<span style="--n:${i}" aria-hidden="true">${c}</span>`).join('')}</div>`;
+
+  const home = () => view(`<div class="logo">${logo}Pebblekey</div>
+    <div class="card"><p>Linh Tran</p><b>Account ending 4021</b><div class="on">Smart OTP is on</div></div>
+    <p>${offline ? 'No internet. You can still approve a payment by scanning its QR code.' : 'Payment requests will appear here.'}</p>
+    ${offline ? '<div class="acts"><button class="main" type="button" data-do="scan">Scan QR code</button></div>' : ''}`);
+
+  const reset = () => {
+    stop(); rule(); pin = ''; wrong = 0; code = '';
+    $('net').textContent = offline ? 'No internet' : '5G';
+    document.querySelectorAll('[data-net]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.net === 'offline') === offline));
+    home();
+    shop('<p>Delivered to Da Nang in 2 days.</p><button class="main" type="button" data-do="pay">Pay 1,250,000 VND</button>');
+  };
+  const askPin = () => {
+    stop(); pin = '';
+    view(`<h3>Enter your Smart OTP PIN</h3><p>To pay Nori Bikes 1,250,000 VND</p>
+      <div class="dots" id="dots">${'<i></i>'.repeat(6)}</div><p class="msg" id="msg" role="status">Demo PIN: ${PIN}</p>
+      <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button type="button" data-key="${k}">${k}</button>`).join('')}<button class="wide" type="button" data-do="review">Back</button><button type="button" data-key="0">0</button><button class="wide" type="button" data-key="del">Delete</button></div>`);
+  };
+  const done = () => {
+    stop(); rule(2);
+    // A phone with no internet cannot know the result, so it must not claim one.
+    const said = offline ? '<h3>Check the shop’s page</h3><p>This phone is offline. The shop will show if the payment went through.</p>'
+      : `${mark(true)}<h3>Payment approved</h3><p>1,250,000 VND to Nori Bikes</p>`;
+    view(`<div class="mid">${said}</div><div class="acts"><button class="soft" type="button" data-do="reset">Done</button></div>`);
+    shop(`${mark(true)}<h3>Payment received</h3><p>Your helmet is on its way.</p>`);
+  };
+  const expired = () => {
+    stop(); rule(3); code = '';
+    view(`<div class="mid">${mark(false)}<h3>This code has expired</h3><p>Enter your PIN again to get a new one.</p></div><div class="acts"><button class="main" type="button" data-do="pin">Get a new code</button></div>`);
+    shop('<h3>That code has expired</h3><p>Get a new code on your phone.</p>');
+  };
+  const makeCode = () => {
+    code = newCode();
+    if (!offline) {
+      rule(2);
+      view(`<div class="mid"><p>Code for this payment</p>${digits()}<div class="send"><i></i></div><p>Sending it for you</p></div>`);
+      return later(done, 2100);
+    }
+    rule(2, 3);
+    const size = 2 * Math.PI * 98;
+    view(`<h3>Type this code at checkout</h3><div class="mid"><div class="ring" id="ring"><svg viewBox="0 0 216 216" aria-hidden="true"><circle cx="108" cy="108" r="98"/><circle class="t" cx="108" cy="108" r="98" stroke-dasharray="${size}" stroke-dashoffset="0"/></svg><div>${digits()}<p id="left">${LIFE} seconds left</p></div></div><p>It only works for 1,250,000 VND to Nori Bikes.</p></div>`);
+    shop('<h3>Enter the code from your phone</h3><form class="entry" id="entry"><input id="typed" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="6-digit code"><button class="main">Confirm payment</button><p class="err" id="bad" role="status"></p></form>');
+    $('skip').hidden = false;
+    ends = Date.now() + LIFE * 1000;
+    tick = setInterval(() => {
+      const left = Math.ceil((ends - Date.now()) / 1000);
+      if (left <= 0) return expired();
+      $('left').textContent = `${left} second${left === 1 ? '' : 's'} left`;
+      $('ring').classList.toggle('low', left <= 5);
+      $('ring').querySelector('.t').style.strokeDashoffset = size * (1 - left / LIFE);
+    }, 1000);
+  };
+  const acts = {
+    reset, pin: askPin, skip: expired,
+    pay() {
+      if (offline) {
+        rule(5);
+        shop(`<h3>Scan with your phone</h3>${qr}<p>Open Pebblekey and scan to approve.</p>`);
+        return look('.phone');
+      }
+      shop('<div class="wait"></div><h3>Check your phone</h3><p>Approve this payment in Pebblekey.</p>');
+      look('.phone');
+      later(() => { $('push').innerHTML = `<button class="push" type="button" data-do="review">${logo}<span><b>Approve a payment?</b><span>Nori Bikes, 1,250,000 VND</span></span></button>`; }, 600);
+    },
+    scan() {
+      if (!$('shop').querySelector('.qr')) acts.pay();
+      rule(5);
+      view(`<h3>Point at the QR code</h3><div class="mid"><div class="cam">${qr}</div><p>Reading the payment details</p></div>`);
+      later(acts.review, 1700);
+    },
+    review() {
+      stop(); rule(1);
+      view(`<h3>Is this your payment?</h3><p class="sum">1,250,000 VND</p>
+        <dl class="facts"><div><dt>To</dt><dd>Nori Bikes</dd></div><div><dt>From</dt><dd>Account ending 4021</dd></div><div><dt>Started on</dt><dd>Chrome, laptop</dd></div><div><dt>Place</dt><dd>Da Nang</dd></div></dl>
+        <div class="acts"><button class="main" type="button" data-do="pin">Yes, continue</button><button class="no" type="button" data-do="deny">This wasn’t me</button></div>`);
+    },
+    deny() {
+      stop(); rule(6);
+      view(`<div class="mid">${mark(false)}<h3>Payment stopped</h3><p>No money left your account. Change your password if you didn’t start this.</p></div><div class="acts"><button class="soft" type="button" data-do="reset">Done</button></div>`);
+      shop(`${mark(false)}<h3>Payment stopped</h3><p>The account owner said no.</p>`);
+    }
+  };
+  const key = k => {
+    if (!$('dots') || (k !== 'del' && pin.length === 6)) return;
+    pin = k === 'del' ? pin.slice(0, -1) : pin + k;
+    $('dots').classList.remove('bad');
+    [...$('dots').children].forEach((d, i) => d.classList.toggle('f', i < pin.length));
+    if (pin.length < 6) return;
+    later(() => {
+      if (pin === PIN) { wrong = 0; return makeCode(); }
+      wrong++; pin = ''; rule(4);
+      if (wrong >= TRIES) {
+        stop();
+        view(`<div class="mid">${mark(false)}<h3>Smart OTP is locked</h3><p>Five wrong PINs. Confirm who you are to turn it on again.</p></div><div class="acts"><button class="soft" type="button" data-do="reset">Start over</button></div>`);
+        return shop(`${mark(false)}<h3>Payment not approved</h3><p>Smart OTP is locked on the phone.</p>`);
+      }
+      const left = TRIES - wrong;
+      $('dots').classList.add('bad');
+      [...$('dots').children].forEach(d => d.classList.remove('f'));
+      $('msg').className = 'msg err';
+      $('msg').textContent = `Wrong PIN. ${left} ${left === 1 ? 'try' : 'tries'} left before Smart OTP locks.`;
+    }, 260);
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.net) { offline = b.dataset.net === 'offline'; reset(); }
+    else if (b.dataset.key) key(b.dataset.key);
+    else if (b.dataset.do) acts[b.dataset.do]();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^\d$/.test(e.key)) key(e.key);
+    else if (e.key === 'Backspace') key('del');
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    if ($('typed').value.replace(/\s/g, '') === code) done();
+    else $('bad').textContent = 'That code doesn’t match. Check your phone.';
+  });
+  reset();
+}
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="band hero"><div class="decor" aria-hidden="true"><i class="l" style="--x:40px;--w:210px;--t:9%;--c:#ffffff2e;--d:0ms"></i><i class="l" style="--x:130px;--w:150px;--t:21%;--c:#5eead466;--d:70ms"></i><i class="l" style="--x:28px;--w:120px;--t:33%;--c:#ffffff24;--d:140ms"></i><i class="l" style="--x:90px;--w:260px;--t:46%;--c:#93c5fd66;--d:210ms"></i><i class="l" style="--x:36px;--w:170px;--t:59%;--c:#fbbf2480;--d:280ms"></i><i class="l" style="--x:150px;--w:190px;--t:72%;--c:#ffffff2e;--d:350ms"></i><i class="l" style="--x:50px;--w:130px;--t:85%;--c:#5eead459;--d:420ms"></i><i class="r" style="--x:60px;--w:240px;--t:15%;--c:#93c5fd66;--d:0ms"></i><i class="r" style="--x:30px;--w:110px;--t:28%;--c:#fbbf2480;--d:70ms"></i><i class="r" style="--x:110px;--w:220px;--t:40%;--c:#ffffff2e;--d:140ms"></i><i class="r" style="--x:36px;--w:180px;--t:53%;--c:#5eead466;--d:210ms"></i><i class="r" style="--x:150px;--w:200px;--t:66%;--c:#ffffff24;--d:280ms"></i><i class="r" style="--x:44px;--w:150px;--t:79%;--c:#93c5fd59;--d:350ms"></i><i class="r" style="--x:120px;--w:230px;--t:91%;--c:#ffffff2e;--d:420ms"></i><b></b></div><div class="in">
@@ -87,6 +87,13 @@
 </div></header>
 
 <main>
+<section class="band pale" id="mockup"><div class="in">
+  <div class="head"><div><h2>From a written rule to a screen you can click</h2>
+  <p class="lead">This is the kind of mockup step 5 produces. Pebblekey is a made-up app that approves payments with Smart OTP, a one-time code the phone creates after you enter a PIN. Each PRD rule lights up when a screen uses it.</p></div><a class="btn go" href="smart-otp.html">Try the mockup</a></div>
+  <figure class="clip"><video src="assets/smart-otp.webm" poster="assets/smart-otp.jpg" width="1800" height="1012" muted loop playsinline controls preload="metadata" aria-label="A customer approves a payment on their phone with a PIN. Then the phone goes offline, so they scan a QR code and type the one-time code at checkout."></video>
+  <figcaption>First the phone is online and sends the code itself. Then it loses internet, so the customer scans a QR code and types the code.</figcaption></figure>
+</div></section>
+
 <section class="band" id="flow"><div class="in">
   <h2>The AI asks before it writes</h2>
   <p class="lead">A new requirement never goes straight to a draft. The assistant reads the context files, then asks me about five things. It is told not to fill gaps with guesses.</p>
@@ -227,6 +234,8 @@ Files read: [list]</pre>
   const hold = () => crew.classList.toggle('hold', stopped || !seen);
   still.addEventListener('click', () => { stopped = !stopped; still.textContent = stopped ? 'Play drawings' : 'Pause drawings'; hold(); });
   if (!calm) {
+    const clip = document.querySelector('.clip video');
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) clip.play().catch(() => {}); else clip.pause(); }, { threshold: .35 }).observe(clip);
     play.hidden = still.hidden = false;
     auto(true);
     new IntersectionObserver(([e]) => run.classList.toggle('hold', !e.isIntersecting)).observe(run);
